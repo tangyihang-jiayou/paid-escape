@@ -6,6 +6,7 @@ const read=name=>readFileSync(src+name,'utf8');
 const type={png:'image/png',webp:'image/webp',mp3:'audio/mpeg',woff2:'font/woff2'};
 const inline=path=>'data:'+type[path.split('.').pop()]+';base64,'+readFileSync(src+path).toString('base64');
 const html=read('index.html')
+  .replace(/<link rel="preload".*?>\s*/g,'')
   .replace(/<meta property="og:.*?>\s*/g,'')
   .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>')
   .replace(/<script src="(\w+\.js)"><\/script>/g,(_,file)=>'<script>'+read(file)+'</script>')

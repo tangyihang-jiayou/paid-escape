@@ -12,11 +12,15 @@
 <meta property="og:url" content="https://tangyihang-jiayou.github.io/paid-escape/">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" href="assets/pixel.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/title.webp">
+<link rel="preload" as="image" href="assets/van.webp">
+<link rel="preload" as="image" href="assets/coast.webp">
 </head>
 <body>
 <main id="game">
   <canvas id="sky" aria-label="飞行区，按住上升，松开下降"></canvas>
-  <aside id="loading" role="status"><i></i><span>房车装载中…</span></aside>
+  <aside id="loading" role="status"><i></i><span>房车装载中…<progress id="packing" value="0" max="4"></progress></span></aside>
   <div id="home" hidden>
     <nav class="rail">
       <button id="album" class="slab small"><i data-icon="book"></i>旅居手账<span id="new" hidden></span></button>

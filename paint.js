@@ -3,11 +3,24 @@ const ART={
   items:'assets/items.webp',van:'assets/van.webp',title:'assets/title.webp',qr:'assets/qr.png'
 };
 const IMG={};
-async function loadArt(){
-  await Promise.all(Object.entries(ART).map(([id,src])=>new Promise((resolve,reject)=>{
-    const image=IMG[id]=new Image();
-    image.onload=resolve;image.onerror=reject;image.src=src;
-  })));
+// Only wait for the title scene. The later stops can load during the first flight.
+async function loadArt(keys,progress=()=>{}){
+  return Promise.all(keys.map(async id=>{
+    const image=new Image();
+    for(let attempt=0;attempt<3;attempt++){
+      try{
+        await new Promise((resolve,reject)=>{
+          image.onload=resolve;image.onerror=reject;image.src=ART[id];
+        });
+        IMG[id]=image;
+        progress();
+        return;
+      }catch(err){
+        if(attempt===2)throw err;
+        await new Promise(resolve=>setTimeout(resolve,750*(attempt+1)));
+      }
+    }
+  }));
 }
 function cover(ctx,img,x,y,w,h,fx=.5,fy=.5,zoom=1){
   const size=Math.max(w/img.width,h/img.height)*zoom;
@@ -25,6 +38,7 @@ function label(ctx,str,x,y,size,fill='white',align='center',outline=INK){
   ctx.fillStyle=fill;ctx.fillText(str,x,y);
 }
 function treasure(ctx,id,x,y,size){
+  if(!IMG.items){pict(ctx,'star',x,y,size);return}
   ctx.drawImage(IMG.items,id%3*192,Math.floor(id/3)*192,192,192,x-size/2,y-size/2,size,size);
 }
 function box(ctx,x,y,w,h,color,t=3,border=INK){
@@ -82,7 +96,7 @@ function spark(x,y,s,color){
 function background(stop,moving,progress){
   const loc=ROUTE[stop];
   const fx=moving ? (portrait?.09+progress*.81:progress) : loc.focus;
-  cover(c,IMG[loc.photo],0,0,W,H,fx,.54,moving?1.14:1.003);
+  cover(c,IMG[loc.photo]||IMG.coast,0,0,W,H,fx,.54,moving?1.14:1.003);
   const t=clock*(reduced?.17:1);
   for(let i=0;i<motes.length;i++){
     const [u,v,a,b,d]=motes[i];
@@ -331,7 +345,7 @@ function postcard(f){
   const txt=(str,y,s,color=INK)=>label(ctx,str,540,y,s,color,'center',null);
   ctx.fillStyle=INK;ctx.fillRect(0,0,1080,1920);
   box(ctx,20,20,1040,1880,PAPER,8);
-  cover(ctx,IMG[loc.photo],54,54,972,951,loc.focus,.5);
+  cover(ctx,IMG[loc.photo]||IMG.coast,54,54,972,951,loc.focus,.5);
   ctx.drawImage(IMG.title,144,78,792,264);
   label(ctx,'我躲过了 '+(f.dodged+f.broken)+' 条工作消息',540,398,56);
   ctx.save();ctx.translate(540,632);ctx.rotate(-.1);
@@ -348,7 +362,7 @@ function postcard(f){
     else pict(ctx,'star',x,1523,41);
   }
   for(let x=65;x<1010;x+=32){ctx.fillStyle='#ceaa69';ctx.fillRect(x,1610,17,6)}
-  ctx.imageSmoothingEnabled=false;ctx.drawImage(IMG.qr,785,1642,210,210);
+  ctx.imageSmoothingEnabled=false;if(IMG.qr)ctx.drawImage(IMG.qr,785,1642,210,210);
   label(ctx,'你能坚持 30 天吗？',98,1712,60,INK,'left',null);
   label(ctx,'长按上升  ·  松开下降  ·  扫码挑战',98,1803,35,'#45597c','left',null);
   return cvs.toDataURL('image/png');

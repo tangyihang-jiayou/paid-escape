@@ -259,7 +259,10 @@ function frame(now){
 }
 async function boot(){
   try{
-    await Promise.all([loadArt(),document.fonts.load('24px Pixel')]);
+    let count=0;
+    const advance=()=>{$('#packing').value=++count};
+    await Promise.all([loadArt(['title','van','coast'],advance),document.fonts.load('24px Pixel').then(advance)]);
+    loadArt(['qr','items','dali','tromso']).catch(()=>console.warn('部分资源未载入'));
     fit();window.addEventListener('resize',fit);
     applyIcons(document);refreshSound();
     $('#loading').hidden=true;menu();
