@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#147cee">
+<title>带薪出逃 · 飞天房车旅居记</title>
+<meta name="description" content="开着飞天房车躲开老板，在镰仓、大理和特罗姆瑟旅居 30 天。免费像素飞行小游戏。">
+<meta property="og:title" content="带薪出逃 · 你能躲开老板 30 天吗？">
+<meta property="og:description" content="长按上升，松开下降。开着飞天房车，把工位抛在身后。">
+<meta property="og:image" content="https://tangyihang-jiayou.github.io/paid-escape/assets/cover.jpg">
+<meta property="og:url" content="https://tangyihang-jiayou.github.io/paid-escape/">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+  <canvas id="sky" aria-label="飞行区，按住上升，松开下降"></canvas>
+  <aside id="loading" role="status"><i></i><span>房车装载中…</span></aside>
+  <div id="home" hidden>
+    <nav class="rail">
+      <button id="album" class="slab small"><i data-icon="book"></i>旅居手账<span id="new" hidden></span></button>
+      <div class="row">
+        <button id="help" aria-label="玩法说明" class="slab square"><i data-icon="question"></i></button>
+        <button id="sound" aria-label="声音" class="slab square"></button>
+      </div>
+    </nav>
+    <div class="brand">
+      <h1><img alt="带薪出逃" src="assets/title.webp"></h1>
+      <div class="outline" id="tag">躲开老板，带薪旅居 30 天！</div>
+    </div>
+    <div class="enter">
+      <button id="start" class="slab gold big"><i data-icon="play"></i>开始出逃</button>
+      <div class="best outline"><i data-icon="cup"></i>最长旅居 <span id="best">0</span> 天</div>
+    </div>
+    <div class="location outline"><i data-icon="pin"></i>日本 · 镰仓</div>
+    <button id="mode" hidden class="slab small">普通模式</button>
+  </div>
+  <div id="cockpit" hidden>
+    <button id="pause" class="slab square" aria-label="暂停"><i data-icon="pause"></i></button>
+    <div id="guidance">
+      <div id="stage" class="outline"></div>
+      <div class="control outline"><i data-icon="up"></i>长按上升 <i data-icon="down"></i>松开下降</div>
+      <div class="tip" id="tip">避开消息，吃金币开无敌</div>
+    </div>
+  </div>
+  <section id="modal" role="dialog" aria-modal="true" aria-label="游戏面板" hidden></section>
+</main>
+<noscript>请开启 JavaScript 来驾驶房车。</noscript>
+<script src="flight.js"></script>
+<script src="icons.js"></script>
+<script src="sound.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
